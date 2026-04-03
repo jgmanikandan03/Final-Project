@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services</title>
+
+  <!-- css -->
+  <link rel="shortcut icon" type="image/x-icon" href="images/logo.png" />
+  <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+
+  <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css">
+  <link href="css/animate.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- boxed bg -->
+  <link id="bodybg" href="bodybg/bg1.css" rel="stylesheet" type="text/css" />
+  <!-- template skin -->
+  <link id="t-colors" href="color/default.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --boss-teal: #009688;
+      --boss-mint: #00d4bd;
+      --boss-ink: #0b1f1a;
+    }
+
+    body {
+      background: linear-gradient(135deg, #009688 0%, #00d4bd 100%);
+      color: #ffffff;
+    }
+
+    .bg-skin {
+      background: var(--boss-teal);
+
+    }
+
+
+    .nav>li>a:hover,
+    .nav>li>a:focus {
+      text-decoration: none;
+      background-color: #251f1f00;
+      /* color: blue; */
+    }
+
+    .btn-skin {
+      background-color: var(--boss-teal);
+      border-color: var(--boss-teal);
+    }
+
+    .box h4 {
+      font-size: 24px;
+      color: white;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .service-desc h5 {
+      margin-bottom: 10px;
+      color: white;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .fa-stethoscope:before {
+      color: white;
+    }
+
+    .fa-h-square:before {
+      color: white;
+    }
+
+    .fa-wheelchair:before {
+      color: white;
+    }
+
+    .fa-filter:before {
+      color: white;
+    }
+
+    .fa-plus-square:before {
+      color: white;
+    }
+
+    .fa-user-md:before {
+      color: white;
+      background: #0096882b;
+    }
+
+    .fa-check:before {
+      background: #00796b;
+    }
+
+    .fa-list-alt:before {
+      background: #00796b;
+    }
+
+    .fa-hospital-o:before {
+      background: #00d4bd;
+    }
+
+    .fa-heartbeat:before {
+      color: white;
+    }
+
+    footer .widget h5 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      color: white;
+    }
+
+    .intro-content {
+      /*background: url(../img/dummy/bg1.jpg) no-repeat top center;*/
+      background: linear-gradient(90deg, var(--boss-teal), var(--boss-mint));
+      padding: 120px 0 60px;
+    }
+
+    /* Make all sections match teal theme */
+    #wrapper {
+      background: transparent;
+    }
+
+    .home-section {
+      background: transparent;
+    }
+
+    /* Extra attractive content blocks */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 992px) {
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .highlight-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .highlight-card .t {
+      font-weight: 700;
+      margin: 8px 0 4px 0;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .highlight-card .d {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .top-nav {
+      background: linear-gradient(90deg, var(--boss-teal), var(--boss-mint));
+      width: 100%;
+      min-height: 70px;
+      padding-top: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-title {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 18px 18px 8px;
+      color: #fff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 576px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      height: 100%;
+    }
+
+    .feature-card h4 {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section-white {
+      background: linear-gradient(90deg, rgba(0, 150, 136, 0.92), rgba(0, 212, 189, 0.92));
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+      padding: 28px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .section-title {
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 10px 0;
+    }
+
+    .section-muted {
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 992px) {
+      .service-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 576px) {
+      .service-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-pill {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+    }
+
+    .service-pill h5 {
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: #fff;
+    }
+
+    .service-pill p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .location-card {
+      margin-top: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .location-card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .location-card .title {
+      font-weight: 700;
+      margin: 0 0 2px 0;
+      color: #fff;
+    }
+
+    .location-card .text {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <div class="container navigation top-nav">
+
+    <div class="navbar-header page-scroll">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+        <i class="fa fa-bars"></i>
+      </button>
+      <a class="navbar-brand js-scroll-trigger" href="index.php"
+        style="margin-top: 0px;font-family: 'IBM Plex Sans', sans-serif;">
+        <h5 style="color: white;"><i class="fa fa-user-plus" aria-hidden="true"></i>&nbsp BOSS HOSPITAL</h5>
+      </a>
+    </div>
+
+    <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+      <ul class="nav navbar-nav">
+        <li class="active" style="margin-right: 40px;font-family: 'IBM Plex Sans', sans-serif;"><a href="index.php"
+            style="color: white">HOME</a></li>
+        <li class="active" style="margin-right: 40px;font-family: 'IBM Plex Sans', sans-serif;"><a href="services.html"
+            style="color: white">ABOUT US</a></li>
+        <li><a href="contact.html"
+            style="margin-right: 40px;font-family: 'IBM Plex Sans', sans-serif;color: white">CONTACT</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div id="wrapper">
+
+    <section id="intro" class="intro" style="font-family: 'IBM Plex Sans', sans-serif;">
+      <div class="intro-content" style="padding-top: 75px;">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="wow fadeInDown" data-wow-offset="0" data-wow-delay="0.1s">
+                <h2 class="hero-title" style="font-family: 'IBM Plex Sans', sans-serif;color: white">BOSS HOSPITAL</h2>
+              </div>
+              <div class="wow fadeInUp" data-wow-offset="0" data-wow-delay="0.1s">
+                <h4 class="hero-subtitle" style="font-family: 'IBM Plex Sans', sans-serif;">Modern care, clear communication, and trusted specialists.</h4>
+              </div>
+              <div class="hero-card wow fadeInRight" data-wow-delay="0.1s">
+                <ul class="lead-list" style="margin-bottom: 0;">
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>Affordable monthly premium packages</strong><br /></span></li>
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>Choose your favourite services</strong><br /></span></li>
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>User friendly environment</strong><br /></span></li>
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>Medical checkup and Gyn Care</strong><br /></span></li>
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>Nursing Services and Sleep Center</strong><br /></span></li>
+                  <li><span class="fa fa-check-square-o fa-2x icon-success"></span> <span class="list"><strong>Pharmacy and Neurology</strong><br /></span></li>
+                </ul>
+              </div>
+
+
+            </div>
+            <div class="col-lg-6">
+              <div class="wow fadeInUp" data-wow-duration="2s" data-wow-delay="0.2s" style="margin-top: 20px;">
+                <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; padding: 25px; color: white;">
+                  <h3 style="color: white; margin-bottom: 15px; font-weight: 700;">Why Choose Boss Hospital?</h3>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 20px;">
+                    <div style="text-align:center; flex: 1;">
+                      <h4 style="color: #00d4bd; font-size: 32px; font-weight: bold; margin: 0;">15+</h4>
+                      <p style="font-size: 14px; margin: 0; color: rgba(255,255,255,0.9);">Years of Excellence</p>
+                    </div>
+                    <div style="text-align:center; flex: 1; border-left: 1px solid rgba(255,255,255,0.2); border-right: 1px solid rgba(255,255,255,0.2);">
+                      <h4 style="color: #00d4bd; font-size: 32px; font-weight: bold; margin: 0;">50+</h4>
+                      <p style="font-size: 14px; margin: 0; color: rgba(255,255,255,0.9);">Expert Specialists</p>
+                    </div>
+                    <div style="text-align:center; flex: 1;">
+                      <h4 style="color: #00d4bd; font-size: 32px; font-weight: bold; margin: 0;">10k+</h4>
+                      <p style="font-size: 14px; margin: 0; color: rgba(255,255,255,0.9);">Happy Patients</p>
+                    </div>
+                  </div>
+                  <hr style="border-top: 1px solid rgba(255,255,255,0.2); margin: 15px 0;">
+                  <p style="line-height: 1.6; font-size: 15px; color: rgba(255,255,255,0.95);">
+                    Our commitment is to provide unmatched medical care through cutting-edge technology and a team of internationally certified medical practitioners. Patient well-being and transparency are at the core of our values.
+                  </p>
+                  <div style="margin-top: 20px;">
+                     <span class="mini-badge" style="background:#00d4bd; color:#0b1f1a; border:none; padding:8px 16px;"><i class="fa fa-phone"></i> 24/7 Support</span>
+                     <span class="mini-badge" style="margin-left:10px;"><i class="fa fa-trophy"></i> Certified Care</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="boxes" class="home-section paddingtop-80"
+      style="background: linear-gradient(90deg, var(--boss-teal), var(--boss-mint));color: white;font-family: 'IBM Plex Sans', sans-serif;">
+
+      <div class="container">
+        <div class="feature-grid">
+          <div class="feature-card wow fadeInUp" data-wow-delay="0.15s">
+            <i class="fa fa-check fa-3x bg-skin"></i>
+            <h4>Book an appointment</h4>
+            <p>Pick a doctor, date, and time. Get confirmation updates by email.</p>
+          </div>
+          <div class="feature-card wow fadeInUp" data-wow-delay="0.25s">
+            <i class="fa fa-list-alt fa-3x bg-skin"></i>
+            <h4>Choose your package</h4>
+            <p>Affordable plans for individuals and families, designed for preventive care.</p>
+          </div>
+          <div class="feature-card wow fadeInUp" data-wow-delay="0.35s">
+            <i class="fa fa-user-md fa-3x bg-skin"></i>
+            <h4>Specialist support</h4>
+            <p>Get expert guidance with clear prescriptions and follow-ups.</p>
+          </div>
+          <div class="feature-card wow fadeInUp" data-wow-delay="0.45s">
+            <i class="fa fa-hospital-o fa-3x bg-skin"></i>
+            <h4>Reports & records</h4>
+            <p>Download medical reports securely from your patient dashboard.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="home-section paddingtop-80" style="font-family: 'IBM Plex Sans', sans-serif; padding-bottom: 60px;">
+      <div class="container">
+        <div class="section-white">
+          <h3 class="section-title">What we provide</h3>
+          <p class="section-muted">Patient-first services with modern tools (email notifications, telemedicine links, and report downloads).</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <span class="mini-badge"><i class="fa fa-shield"></i> Safe care</span>
+            <span class="mini-badge"><i class="fa fa-clock-o"></i> Fast appointments</span>
+            <span class="mini-badge"><i class="fa fa-heartbeat"></i> Patient-first</span>
+            <span class="mini-badge"><i class="fa fa-file-text-o"></i> Reports access</span>
+          </div>
+
+          <div class="service-list">
+            <div class="service-pill">
+              <h5>General Consultation</h5>
+              <p>Primary care visits, follow-ups, and wellness advice.</p>
+            </div>
+            <div class="service-pill">
+              <h5>Specialist Clinics</h5>
+              <p>Cardiology, Neurology, Pediatrics, Radiology, and more.</p>
+            </div>
+            <div class="service-pill">
+              <h5>Diagnostics</h5>
+              <p>Lab tests and diagnostic reports with clear results tracking.</p>
+            </div>
+            <div class="service-pill">
+              <h5>Pharmacy</h5>
+              <p>Medication support and prescription guidance.</p>
+            </div>
+            <div class="service-pill">
+              <h5>Nursing & Care</h5>
+              <p>Supportive care services with a comfortable environment.</p>
+            </div>
+            <div class="service-pill">
+              <h5>Telemedicine</h5>
+              <p>Google Meet links for online consultations when available.</p>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="icon"><i class="fa fa-map-marker" style="color:#fff;font-size:20px;"></i></div>
+            <div>
+              <p class="title">Our location</p>
+              <p class="text">Madurai, Tamil Nadu, India</p>
+              <p class="text">For quick help, you can also contact our reception by phone and email listed below.</p>
+            </div>
+          </div>
+
+          <div class="highlight-grid">
+            <div class="highlight-card">
+              <i class="fa fa-stethoscope fa-2x" style="color:#fff;"></i>
+              <div class="t">Experienced doctors</div>
+              <p class="d">Specialists across major departments, with clear prescription and follow-up guidance.</p>
+            </div>
+            <div class="highlight-card">
+              <i class="fa fa-envelope-o fa-2x" style="color:#fff;"></i>
+              <div class="t">Email updates</div>
+              <p class="d">Appointment booking/confirmation/cancellation notifications so patients never miss updates.</p>
+            </div>
+            <div class="highlight-card">
+              <i class="fa fa-video-camera fa-2x" style="color:#fff;"></i>
+              <div class="t">Online consultation</div>
+              <p class="d">Google Meet links can be shared for telemedicine (when available).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer style="background: -webkit-linear-gradient(left, #009688, #00d4bd);color: #e4d6d6">
+
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-6 col-md-4">
+            <div class="wow fadeInDown" data-wow-delay="0.1s">
+              <div class="widget">
+                <h5>About Boss Hospital</h5>
+                <p>
+                  Providing trusted, world-class healthcare with state-of-the-art facilities and experienced specialists. At Boss Hospital, your health is our ultimate priority.
+                </p>
+              </div>
+            </div>
+            <div class="wow fadeInDown" data-wow-delay="0.1s">
+              <div class="widget">
+                <h5>Information</h5>
+                <ul>
+                  <li><a style="color: #e4d6d6" href="#">Home</a></li>
+                  <li><a style="color: #e4d6d6" href="#">Laboratory</a></li>
+                  <li><a style="color: #e4d6d6" href="#">Medical treatment</a></li>
+                  <li><a style="color: #e4d6d6" href="#">Terms & conditions</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="wow fadeInDown" data-wow-delay="0.1s">
+              <div class="widget">
+                <h5>Boss Hospital</h5>
+                <p>
+                  Specialized treatments and routine care under one roof.
+                </p>
+                <ul>
+                  <li>
+                    <span class="fa-stack fa-lg">
+                      <i class="fa fa-calendar-o fa-stack-1x fa-inverse"></i>
+                    </span> Monday - Saturday, 8am to 11pm <br>
+                    Sunday, 8am to 12pm
+                  </li>
+                  <li>
+                    <span class="fa-stack fa-lg">
+                      <i class="fa fa-phone fa-stack-1x fa-inverse"></i>
+                    </span> +91 6374196990
+                  </li>
+                  <li>
+                    <span class="fa-stack fa-lg">
+                      <i class="fa fa-envelope-o fa-stack-1x fa-inverse"></i>
+                    </span> bosshosipal@gmail.com
+                  </li>
+
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="wow fadeInDown" data-wow-delay="0.1s">
+              <div class="widget">
+                <h5>Our location</h5>
+                <p>Madurai,Tamil Nadu,India</p>
+
+              </div>
+            </div>
+            <div class="wow fadeInDown" data-wow-delay="0.1s">
+              <div class="widget">
+                <h5>Follow us</h5>
+                <ul class="company-social">
+                  <li class="social-facebook"><a href="#"><i class="fa fa-facebook"></i></a></li>
+                  <li class="social-twitter"><a href="#"><i class="fa fa-twitter"></i></a></li>
+                  <li class="social-google"><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </footer>
+
+
+  </div>
+
+
+  <!-- Core JavaScript Files -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/jquery.easing.min.js"></script>
+  <script src="js/wow.min.js"></script>
+  <script src="js/jquery.scrollTo.js"></script>
+  <script src="js/jquery.appear.js"></script>
+  <script src="js/stellar.js"></script>
+  <script src="plugins/cubeportfolio/js/jquery.cubeportfolio.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/nivo-lightbox.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    (function() {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'chatbot_widget.php', true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          var wrap = document.createElement('div');
+          wrap.innerHTML = xhr.responseText;
+          [].forEach.call(wrap.children, function(el) {
+            if (el.tagName !== 'SCRIPT') document.body.appendChild(el);
+          });
+          [].forEach.call(wrap.querySelectorAll('script'), function(el) {
+            var s = document.createElement('script');
+            s.textContent = el.textContent;
+            document.body.appendChild(s);
+          });
+        }
+      };
+      xhr.send();
+    })();
+  </script>
+</body>
+
+</html>
