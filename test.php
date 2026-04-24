@@ -1,0 +1,1 @@
+<?php $con = mysqli_connect('localhost', 'root', '', 'myhmsdb'); $res = mysqli_query($con, 'select doctor,ID,appdate,apptime,disease,allergy,prescription,ai_image_url,ai_advice from prestb;'); if (!$res) echo mysqli_error($con); ?>

@@ -1,11 +1,16 @@
 <?php
 session_start();
+include('include/security.php');
+require_role('doctor');
 $con = mysqli_connect("localhost", "root", "", "myhmsdb");
 if (isset($_POST['search_submit'])) {
-  $contact = $_POST['contact'];
-  $docname = $_SESSION['dname'];
-  $query = "select * from appointmenttb where contact='$contact' and doctor='$docname';";
-  $result = mysqli_query($con, $query);
+  verify_csrf_or_die();
+  $contact = clean_text($_POST['contact'] ?? '', 20);
+  $docname = clean_text($_SESSION['dname'] ?? '', 80);
+  $stmt = mysqli_prepare($con, "select fname,lname,email,contact,appdate,apptime from appointmenttb where contact=? and doctor=?");
+  mysqli_stmt_bind_param($stmt, 'ss', $contact, $docname);
+  mysqli_stmt_execute($stmt);
+  $result = mysqli_stmt_get_result($stmt);
   echo '<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -32,7 +37,9 @@ if (isset($_POST['search_submit'])) {
   </thead>
   <tbody>
   ';
+  $found = false;
   while ($row = mysqli_fetch_array($result)) {
+    $found = true;
     $fname = $row['fname'];
     $lname = $row['lname'];
     $email = $row['email'];
@@ -47,6 +54,9 @@ if (isset($_POST['search_submit'])) {
       <td>' . $appdate . '</td>
       <td>' . $apptime . '</td>
     </tr>';
+  }
+  if (!$found) {
+    echo '<tr><td colspan="6">No matching appointments found.</td></tr>';
   }
   echo '</tbody></table></div> 
 <div><a href="doctor-panel.php" class="btn btn-light">Go Back</a></div>

@@ -10,13 +10,18 @@
 
 <body>
   <?php
+  include('include/security.php');
+  require_role('admin');
+  verify_csrf_or_die();
   include("newfunc.php");
   if (isset($_POST['mes_search_submit'])) {
-    $contact = $_POST['mes_contact'];
-    $query = "select * from contact where contact= '$contact'";
-    $result = mysqli_query($con, $query);
-    $row = mysqli_fetch_array($result);
-    if ($row['name'] == "" & $row['email'] == "" & $row['contact'] == "" & $row['message'] == "") {
+    $contact = clean_text($_POST['mes_contact'] ?? '', 20);
+    $stmt = mysqli_prepare($con, "select name,email,contact,message from contact where contact=? limit 1");
+    mysqli_stmt_bind_param($stmt, 's', $contact);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $row = $result ? mysqli_fetch_array($result) : null;
+    if (!$row) {
       echo "<script> alert('No entries found! Please enter valid details'); 
           window.location.href = 'admin-panel1.php#list-doc';</script>";
     } else {

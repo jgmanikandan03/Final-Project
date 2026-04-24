@@ -11,13 +11,18 @@
 
 <body>
   <?php
+  include('include/security.php');
+  require_role('admin');
+  verify_csrf_or_die();
   include("newfunc.php");
   if (isset($_POST['doctor_search_submit'])) {
-    $contact = $_POST['doctor_contact'];
-    $query = "select * from doctb where email= '$contact'";
-    $result = mysqli_query($con, $query);
-    $row = mysqli_fetch_array($result);
-    if ($row['username'] == "" & $row['password'] == "" & $row['email'] == "" & $row['docFees'] == "") {
+    $contact = clean_text($_POST['doctor_contact'] ?? '', 120);
+    $stmt = mysqli_prepare($con, "select username,password,email,docFees from doctb where email=? limit 1");
+    mysqli_stmt_bind_param($stmt, 's', $contact);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $row = $result ? mysqli_fetch_array($result) : null;
+    if (!$row) {
       echo "<script> alert('No entries found!'); 
           window.location.href = 'admin-panel1.php#list-doc';</script>";
     } else {

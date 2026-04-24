@@ -31,20 +31,33 @@ if (isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) &&
   $prescription = $_POST['prescription'];
   
   // Call AI media generation
-  $ai_media = generate_ai_health_media($disease, $prescription);
-  $ai_image = $ai_media['image_url'];
-  $ai_video = $ai_media['video_url'];
-
-  $query = mysqli_query($con, "insert into prestb(doctor,pid,ID,fname,lname,appdate,apptime,disease,allergy,prescription,ai_image_url,ai_video_url) values ('$doctor','$pid','$ID','$fname','$lname','$appdate','$apptime','$disease','$allergy','$prescription','$ai_image','$ai_video')");
-  if ($query) {
-    echo "<script>alert('Prescribed successfully! AI Guides have been generated.');</script>";
-  } else {
-    echo "<script>alert('Unable to process your request. Try again!');</script>";
+  $ai_image = null;
+  $ai_advice = null;
+  
+  if (function_exists('generate_ai_health_media')) {
+      $ai_media = generate_ai_health_media($disease, $prescription);
+      $ai_image = $ai_media['image_url'] ?? null;
+      $ai_advice = $ai_media['advice'] ?? null;
   }
-  // else{
-  //   echo "<script>alert('GET is not working!');</script>";
-  // }initial
-  // enga error?
+
+  // Ensure columns exist just in case they haven't been created yet
+  mysqli_query($con, "ALTER TABLE prestb ADD COLUMN ai_image_url VARCHAR(500) NULL DEFAULT NULL");
+  mysqli_query($con, "ALTER TABLE prestb ADD COLUMN ai_advice TEXT NULL DEFAULT NULL");
+
+  $stmt = mysqli_prepare($con, "insert into prestb(doctor,pid,ID,fname,lname,appdate,apptime,disease,allergy,prescription,ai_image_url,ai_advice) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  
+  if ($stmt) {
+    mysqli_stmt_bind_param($stmt, "ssssssssssss", $doctor, $pid, $ID, $fname, $lname, $appdate, $apptime, $disease, $allergy, $prescription, $ai_image, $ai_advice);
+    $query = mysqli_stmt_execute($stmt);
+    
+    if ($query) {
+      echo "<script>alert('Prescribed successfully! AI Guides have been generated.'); window.location.href = 'doctor-panel.php#list-pres';</script>";
+    } else {
+      echo "<script>alert('Unable to process your request. Error: " . htmlspecialchars(mysqli_error($con)) . "');</script>";
+    }
+  } else {
+      echo "<script>alert('Failed to prepare statement!');</script>";
+  }
 }
 
 ?>
@@ -141,22 +154,127 @@ if (isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) &&
             <!-- <input type="text"  class="form-control" name="allergy" required> -->
             <textarea id="allergy" cols="86" rows="5" name="allergy" required></textarea>
           </div><br><br><br>
-          <div class="col-md-4"><label>Prescription:</label></div>
+          <div class="col-md-4"><label>Prescription (Tablets / Medicine):</label></div>
           <div class="col-md-8">
-            <!-- <input type="text" class="form-control"  name="prescription"  required> -->
-            <textarea id="prescription" cols="86" rows="10" name="prescription" required></textarea>
+            <div class="card p-3 mb-3 border border-info" style="background-color: #f8f9fa;">
+              <div class="row">
+                <div class="col-md-4">
+                  <input type="text" id="med_name" list="medicine_names" class="form-control mb-2" placeholder="Search/Select Medicine..." autocomplete="off">
+                  <datalist id="medicine_names">
+                    <option value="Paracetamol (500mg)"></option>
+                    <option value="Amoxicillin (500mg)"></option>
+                    <option value="Azithromycin (500mg)"></option>
+                    <option value="Ibuprofen (400mg)"></option>
+                    <option value="Cetirizine (10mg)"></option>
+                    <option value="Omeprazole (20mg)"></option>
+                    <option value="Pantoprazole (40mg)"></option>
+                    <option value="Domperidone (10mg)"></option>
+                    <option value="Amlodipine (5mg)"></option>
+                    <option value="Losartan (50mg)"></option>
+                    <option value="Atorvastatin (20mg)"></option>
+                    <option value="Metformin (500mg)"></option>
+                    <option value="Glimepiride (1mg)"></option>
+                    <option value="Diclofenac (50mg)"></option>
+                    <option value="Ciprofloxacin (500mg)"></option>
+                    <option value="Levofloxacin (500mg)"></option>
+                    <option value="Ondansetron (4mg)"></option>
+                    <option value="Ranitidine (150mg)"></option>
+                    <option value="Montelukast (10mg)"></option>
+                    <option value="Loratadine (10mg)"></option>
+                    <option value="Vitamin C (500mg)"></option>
+                    <option value="Vitamin D3 (60000 IU)"></option>
+                    <option value="B-Complex (Capsule)"></option>
+                    <option value="Cough Syrup (100ml)"></option>
+                  </datalist>
+                </div>
+                <div class="col-md-3">
+                  <select id="med_dosage" class="form-control mb-2">
+                    <option value="">Select Dosage...</option>
+                    <option value="1-0-1 (Morning, Night)">1-0-1 (Morning, Night)</option>
+                    <option value="1-1-1 (3 times a day)">1-1-1 (3 times a day)</option>
+                    <option value="1-0-0 (Morning only)">1-0-0 (Morning only)</option>
+                    <option value="0-0-1 (Night only)">0-0-1 (Night only)</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <input type="text" id="med_duration" class="form-control mb-2" placeholder="Duration (e.g. 5 Days)">
+                </div>
+                <div class="col-md-2">
+                  <button type="button" class="btn btn-primary btn-block" onclick="addMedicine()">Add</button>
+                </div>
+              </div>
+              <hr>
+              <h5 class="text-info">Added Medicines List:</h5>
+              <ul id="medicine_list" class="list-group mb-2"></ul>
+            </div>
+            <!-- Hidden backend textarea that receives formatted list on submit -->
+            <textarea id="prescription" style="display:none;" name="prescription"></textarea>
           </div><br><br><br>
-          <input type="hidden" name="fname" value="<?php echo $fname ?>" />
-          <input type="hidden" name="lname" value="<?php echo $lname ?>" />
-          <input type="hidden" name="appdate" value="<?php echo $appdate ?>" />
-          <input type="hidden" name="apptime" value="<?php echo $apptime ?>" />
-          <input type="hidden" name="pid" value="<?php echo $pid ?>" />
-          <input type="hidden" name="ID" value="<?php echo $ID ?>" />
+          <input type="hidden" name="fname" value="<?php echo htmlspecialchars($fname); ?>" />
+          <input type="hidden" name="lname" value="<?php echo htmlspecialchars($lname); ?>" />
+          <input type="hidden" name="appdate" value="<?php echo htmlspecialchars($appdate); ?>" />
+          <input type="hidden" name="apptime" value="<?php echo htmlspecialchars($apptime); ?>" />
+          <input type="hidden" name="pid" value="<?php echo htmlspecialchars($pid); ?>" />
+          <input type="hidden" name="ID" value="<?php echo htmlspecialchars($ID); ?>" />
           <br><br><br><br>
-          <input type="submit" name="prescribe" value="Prescribe" class="btn btn-primary" style="margin-left: 40pc;">
+          <input type="submit" name="prescribe" value="Prescribe (Apply)" class="btn btn-primary" style="margin-left: 40pc;" onclick="return compilePrescription()">
 
       </form>
       <br>
 
     </div>
   </div>
+
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+  <script>
+    let medicines = [];
+
+    function addMedicine() {
+      const name = document.getElementById('med_name').value.trim();
+      const dosage = document.getElementById('med_dosage').value;
+      const duration = document.getElementById('med_duration').value.trim();
+
+      if (!name) {
+        alert("Please enter a Tablet or Medicine name.");
+        return;
+      }
+      
+      const medEntry = name + (dosage ? " | Dosage: " + dosage : "") + (duration ? " | Duration: " + duration : "");
+      medicines.push(medEntry);
+      
+      updateMedicineList();
+      
+      // Reset
+      document.getElementById('med_name').value = '';
+      document.getElementById('med_dosage').value = '';
+      document.getElementById('med_duration').value = '';
+    }
+
+    function removeMedicine(index) {
+      medicines.splice(index, 1);
+      updateMedicineList();
+    }
+
+    function updateMedicineList() {
+      const listEl = document.getElementById('medicine_list');
+      listEl.innerHTML = '';
+      
+      medicines.forEach((med, index) => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center list-group-item-action list-group-item-info';
+        li.innerHTML = med + '<button type="button" class="btn btn-sm btn-danger" onclick="removeMedicine(' + index + ')">Remove</button>';
+        listEl.appendChild(li);
+      });
+    }
+
+    function compilePrescription() {
+      if (medicines.length === 0) {
+        alert("Please add at least one medicine/tablet before applying the prescription.");
+        return false;
+      }
+      // Formatting the list so it is readable on the Patient's panel and Dashboard Bill
+      const prescribedText = medicines.map((med, idx) => "- " + med).join('\n');
+      document.getElementById('prescription').value = prescribedText;
+      return true;
+    }
+  </script>

@@ -3,19 +3,16 @@
 // Placeholders for AI Media APIs (DALL-E 3, HeyGen, etc.)
 
 function generate_ai_health_media($disease, $prescription) {
-    // 1. Image Generation (Simulating DALL-E 3)
-    // In production, send a cURL request to OpenAI API:
-    // Prompt: 'A medically accurate, soothing infographic explaining ' . $disease . ' and medication instructions: ' . $prescription
+    // 1. Image Generation (Simulating DALL-E)
     $image_url_placeholder = 'https://source.unsplash.com/400x300/?health,medical,'.$disease;
     
-    // 2. Video Generation (Simulating HeyGen / D-ID)
-    // In production, send a REST payload to generate a talking head video:
-    // Text: 'Hello! I am your AI Health Assistant. Your diagnosis is ' . $disease . '. Please remember to ' . $prescription
-    $video_url_placeholder = 'https://youtu.be/vekmDxgPey8?si=HZYyqigGzUX3ox8D'; // Example generic video
+    // 2. AI Text Advice (Motivational and Simple)
+    // Simulating ChatGPT/Claude output
+    $advice_text = "Here is a simple AI guide for your condition: " . ucfirst($disease) . ". Please don't worry! With proper care, rest, and by following your doctor's advice, you will recover smoothly. Stay positive, eat healthy, and remember that taking your medication regularly is the best step toward feeling better soon. You've got this!";
     
     return [
         'image_url' => $image_url_placeholder,
-        'video_url' => $video_url_placeholder
+        'advice'    => $advice_text
     ];
 }
 ?>

@@ -1,21 +1,26 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+include('include/security.php');
 $con = mysqli_connect("localhost", "root", "", "myhmsdb");
 if (isset($_POST['patsub'])) {
-  $email = $_POST['email'];
-  $password = $_POST['password2'];
-  $query = "select * from patreg where email='$email' and password='$password';";
-  $result = mysqli_query($con, $query);
-  if (mysqli_num_rows($result) == 1) {
-    while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
-      $_SESSION['pid'] = $row['pid'];
-      $_SESSION['username'] = $row['fname'] . " " . $row['lname'];
-      $_SESSION['fname'] = $row['fname'];
-      $_SESSION['lname'] = $row['lname'];
-      $_SESSION['gender'] = $row['gender'];
-      $_SESSION['contact'] = $row['contact'];
-      $_SESSION['email'] = $row['email'];
-    }
+  verify_csrf_or_die();
+  $email = clean_text($_POST['email'] ?? '', 120);
+  $password = clean_text($_POST['password2'] ?? '', 120);
+  $stmt = mysqli_prepare($con, "select pid,fname,lname,gender,contact,email from patreg where email=? and password=? limit 1");
+  mysqli_stmt_bind_param($stmt, 'ss', $email, $password);
+  mysqli_stmt_execute($stmt);
+  $result = mysqli_stmt_get_result($stmt);
+  if ($result && mysqli_num_rows($result) == 1) {
+    $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+    $_SESSION['pid'] = $row['pid'];
+    $_SESSION['username'] = $row['fname'] . " " . $row['lname'];
+    $_SESSION['fname'] = $row['fname'];
+    $_SESSION['lname'] = $row['lname'];
+    $_SESSION['gender'] = $row['gender'];
+    $_SESSION['contact'] = $row['contact'];
+    $_SESSION['email'] = $row['email'];
     header("Location:admin-panel.php");
   } else {
     echo ("<script>alert('Invalid Username or Password. Try Again!');
@@ -24,10 +29,12 @@ if (isset($_POST['patsub'])) {
   }
 }
 if (isset($_POST['update_data'])) {
-  $contact = $_POST['contact'];
-  $status = $_POST['status'];
-  $query = "update appointmenttb set payment='$status' where contact='$contact';";
-  $result = mysqli_query($con, $query);
+  verify_csrf_or_die();
+  $contact = clean_text($_POST['contact'] ?? '', 20);
+  $status = clean_text($_POST['status'] ?? '', 20);
+  $stmt = mysqli_prepare($con, "update appointmenttb set payment=? where contact=?");
+  mysqli_stmt_bind_param($stmt, 'ss', $status, $contact);
+  $result = mysqli_stmt_execute($stmt);
   if ($result)
     header("Location:updated.php");
 }
@@ -49,13 +56,15 @@ if (isset($_POST['update_data'])) {
 // }
 
 if (isset($_POST['doc_sub'])) {
-  $doctor = $_POST['doctor'];
-  $dpassword = $_POST['dpassword'];
-  $demail = $_POST['demail'];
-  $docFees = $_POST['docFees'];
-  $spec = isset($_POST['special']) ? $_POST['special'] : 'General';
-  $query = "insert into doctb(username,password,email,spec,docFees)values('$doctor','$dpassword','$demail','$spec','$docFees')";
-  $result = mysqli_query($con, $query);
+  verify_csrf_or_die();
+  $doctor = clean_text($_POST['doctor'] ?? '', 80);
+  $dpassword = clean_text($_POST['dpassword'] ?? '', 120);
+  $demail = clean_text($_POST['demail'] ?? '', 120);
+  $docFees = (int) ($_POST['docFees'] ?? 0);
+  $spec = isset($_POST['special']) ? clean_text($_POST['special'], 80) : 'General';
+  $stmt = mysqli_prepare($con, "insert into doctb(username,password,email,spec,docFees) values(?,?,?,?,?)");
+  mysqli_stmt_bind_param($stmt, 'ssssi', $doctor, $dpassword, $demail, $spec, $docFees);
+  $result = mysqli_stmt_execute($stmt);
   if ($result)
     header("Location:adddoc.php");
 }

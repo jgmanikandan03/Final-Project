@@ -271,9 +271,9 @@ function buildDoctorConfirmedEmailForPatient($patientName, $doctorName, $date, $
 function sendEmailJSNotification($template_params) {
     $url = 'https://api.emailjs.com/api/v1.0/email/send';
     $data = array(
-        'service_id' => 'service_as1wl1c',
+        'service_id' => 'service_iwr2nle',
         'template_id' => 'template_h63rjln',
-        'user_id' => 'lbA4IRgpiJD3ICk7z',
+        'user_id' => 'hfkSMCc2xj1xMT7l2',
         'accessToken' => 'nemm3hNcNUgQCQZh2GV5K',
         'template_params' => $template_params
     );

@@ -1,16 +1,20 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+include('include/security.php');
 $con = mysqli_connect("localhost", "root", "", "myhmsdb");
 if (isset($_POST['docsub1'])) {
-  $dname = $_POST['username3'];
-  $dpass = $_POST['password3'];
-  $query = "select * from doctb where username='$dname' and password='$dpass';";
-  $result = mysqli_query($con, $query);
-  if (mysqli_num_rows($result) == 1) {
-    while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
-
-      $_SESSION['dname'] = $row['username'];
-    }
+  verify_csrf_or_die();
+  $dname = clean_text($_POST['username3'] ?? '', 80);
+  $dpass = clean_text($_POST['password3'] ?? '', 120);
+  $stmt = mysqli_prepare($con, "select username from doctb where username=? and password=? limit 1");
+  mysqli_stmt_bind_param($stmt, 'ss', $dname, $dpass);
+  mysqli_stmt_execute($stmt);
+  $result = mysqli_stmt_get_result($stmt);
+  if ($result && mysqli_num_rows($result) == 1) {
+    $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+    $_SESSION['dname'] = $row['username'];
     header("Location:doctor-panel.php");
   } else {
     // header("Location:error2.php");

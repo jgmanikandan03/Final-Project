@@ -12,13 +12,18 @@
 
 <body>
   <?php
+  include('include/security.php');
+  require_role('admin');
+  verify_csrf_or_die();
   include("newfunc.php");
   if (isset($_POST['app_search_submit'])) {
-    $contact = $_POST['app_contact'];
-    $query = "select * from appointmenttb where contact= '$contact';";
-    $result = mysqli_query($con, $query);
-    $row = mysqli_fetch_array($result);
-    if ($row['fname'] == "" & $row['lname'] == "" & $row['email'] == "" & $row['contact'] == "" & $row['doctor'] == "" & $row['docFees'] == "" & $row['appdate'] == "" & $row['apptime'] == "") {
+    $contact = clean_text($_POST['app_contact'] ?? '', 20);
+    $stmt = mysqli_prepare($con, "select * from appointmenttb where contact=? limit 1");
+    mysqli_stmt_bind_param($stmt, 's', $contact);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $row = $result ? mysqli_fetch_array($result) : null;
+    if (!$row) {
       echo "<script> alert('No entries found! Please enter valid details'); 
           window.location.href = 'admin-panel1.php#list-doc';</script>";
     } else {
@@ -57,17 +62,17 @@
 
       if (($row['userStatus'] == 1) && ($row['doctorStatus'] == 1)) {
         if ($is_past) {
-          $appstatus = "Booked Previous";
+          $appstatus = "<span class='badge badge-secondary'>Booked Previous</span>";
         } else {
-          $appstatus = "Active";
+          $appstatus = "<span class='badge badge-success'>Active</span>";
         }
       }
       if (($row['userStatus'] == 0) && ($row['doctorStatus'] == 1)) {
-        $appstatus = "Cancelled by You";
+        $appstatus = "<span class='badge badge-danger'>Cancelled by Patient</span>";
       }
 
       if (($row['userStatus'] == 1) && ($row['doctorStatus'] == 0)) {
-        $appstatus = "Cancelled by Doctor";
+        $appstatus = "<span class='badge badge-warning'>Cancelled by Doctor</span>";
       }
       echo "<tr>
             <td>$fname</td>
